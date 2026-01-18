@@ -1,0 +1,46 @@
+# BMAD Fede Workflows - Module Configuration
+# Custom workflows for multi-session orchestration and exploratory QA
+
+module_name: fede
+version: "1.0.0"
+description: "Custom BMAD workflows for multi-session orchestration and exploratory QA testing"
+author: "Fede Resnizky"
+
+# Minimum BMAD version required
+requires_bmad: ">=6.0.0"
+
+# Workflows provided by this module
+workflows:
+  - name: orchestrate
+    path: workflows/orchestrate
+    description: "Coordinate multiple Claude Code sessions working in parallel using git worktrees"
+    category: implementation
+
+  - name: testarch-exploratory-qa
+    path: workflows/exploratory-qa
+    description: "Automated browser-based QA using chrome-devtools MCP"
+    category: testarch
+    requires_mcp: chrome-devtools
+
+# Templates provided
+templates:
+  worktree-claude-md:
+    - sm.claude.md
+    - dev.claude.md
+    - review.claude.md
+    - qa.claude.md
+
+# Scripts provided
+scripts:
+  - setup-worktrees.sh
+
+# Installation settings
+install:
+  # Where to install workflows relative to _bmad/
+  workflow_target: "fede/workflows"
+
+  # Register in main manifest
+  register_manifest: true
+
+  # Create Claude Code commands
+  create_commands: true
