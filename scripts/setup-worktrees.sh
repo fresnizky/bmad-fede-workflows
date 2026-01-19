@@ -58,8 +58,18 @@ log_info "Directorio: ${WORKTREES_DIR}"
 
 # Obtener branch actual como base
 cd "${PROJECT_ROOT}"
-MAIN_BRANCH=$(git symbolic-ref refs/remotes/origin/HEAD 2>/dev/null | sed 's@^refs/remotes/origin/@@' || echo "main")
 CURRENT_BRANCH=$(git branch --show-current)
+
+# Determinar branch base (intentar origin/HEAD, luego main/master local, luego branch actual)
+if git symbolic-ref refs/remotes/origin/HEAD >/dev/null 2>&1; then
+    MAIN_BRANCH=$(git symbolic-ref refs/remotes/origin/HEAD | sed 's@^refs/remotes/origin/@@')
+elif git rev-parse --verify main >/dev/null 2>&1; then
+    MAIN_BRANCH="main"
+elif git rev-parse --verify master >/dev/null 2>&1; then
+    MAIN_BRANCH="master"
+else
+    MAIN_BRANCH="${CURRENT_BRANCH}"
+fi
 
 log_info "Branch base: ${MAIN_BRANCH}"
 log_info "Branch actual: ${CURRENT_BRANCH}"
